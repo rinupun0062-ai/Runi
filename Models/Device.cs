@@ -11,6 +11,7 @@ namespace IoTDeviceMonitor.Models;
 [JsonDerivedType(typeof(Camera), "camera")]
 public abstract class Device
 {
+    // Validates input so an invalid device can never be created
     protected Device(int id, string name, string ipAddress)
     {
         if (id <= 0)
@@ -49,6 +50,7 @@ public abstract class Device
     public override string ToString() =>
         $"{Id,-6}{Name,-20}{IpAddress,-18}{Category,-10}{Status,-13}{LastUpdated:yyyy-MM-dd HH:mm}";
 
+    // IPv4 must have four parts, because TryParse also accepts values like "1"
     private static bool IsValidIp(string? value)
     {
         if (string.IsNullOrWhiteSpace(value) || !IPAddress.TryParse(value.Trim(), out var address))

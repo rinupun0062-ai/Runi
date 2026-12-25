@@ -1,4 +1,8 @@
 ﻿using IoTDeviceMonitor.Models;
+using IoTDeviceMonitor.Services;
+
+var logger = new FileLogger(Path.Combine(AppContext.BaseDirectory, "data", "log.txt"));
+logger.Log("Application started.");
 
 var devices = new List<Device>
 {
@@ -8,5 +12,6 @@ var devices = new List<Device>
 };
 
 devices[0].ChangeStatus(DeviceStatus.Online);
+logger.Log("Router 1 is now Online.");
 
 devices.ForEach(Console.WriteLine);
