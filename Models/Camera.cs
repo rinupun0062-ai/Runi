@@ -6,5 +6,6 @@ public class Camera : Device
     {
     }
 
+    [System.Text.Json.Serialization.JsonIgnore]
     public override string Category => "Camera";
 }
