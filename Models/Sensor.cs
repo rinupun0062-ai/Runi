@@ -6,5 +6,6 @@ public class Sensor : Device
     {
     }
 
+    [System.Text.Json.Serialization.JsonIgnore]
     public override string Category => "Sensor";
 }
