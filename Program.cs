@@ -5,14 +5,11 @@ using IoTDeviceMonitor.Services;
 var folder = Path.Combine(AppContext.BaseDirectory, "data");
 var logger = new FileLogger(Path.Combine(folder, "log.txt"));
 var repository = new JsonDeviceRepository(Path.Combine(folder, "devices.json"));
-logger.Log("Application started.");
-
-var devices = new List<Device>();
+var manager = new DeviceManager(repository, logger);
 
 try
 {
-    devices = repository.Load();
-    logger.Log($"Loaded {devices.Count} devices.");
+    manager.Load();
 }
 catch (InvalidDataException ex)
 {
@@ -20,14 +17,28 @@ catch (InvalidDataException ex)
     Console.WriteLine(ex.Message);
 }
 
-if (devices.Count == 0)
+if (manager.GetAll().Count == 0)
 {
-    devices.Add(DeviceFactory.Create(DeviceType.Router, 1, "Core Router", "192.168.1.1"));
-    devices.Add(DeviceFactory.Create(DeviceType.Sensor, 2, "Temp Sensor", "192.168.1.20"));
-    devices.Add(DeviceFactory.Create(DeviceType.Camera, 3, "Gate Camera", "192.168.1.30"));
-    devices[0].ChangeStatus(DeviceStatus.Online);
-    repository.Save(devices);
-    logger.Log("Sample devices saved.");
+    manager.Add(DeviceFactory.Create(DeviceType.Camera, 3, "Gate Camera", "192.168.1.30"));
+    manager.Add(DeviceFactory.Create(DeviceType.Router, 1, "Core Router", "192.168.1.1"));
+    manager.Add(DeviceFactory.Create(DeviceType.Sensor, 2, "Temp Sensor", "192.168.1.20"));
 }
 
-devices.ForEach(Console.WriteLine);
+manager.UpdateStatus(1, DeviceStatus.Online);
+manager.GetAll().ForEach(Console.WriteLine);
+
+Console.WriteLine();
+Console.WriteLine("Searching for ID 2:");
+Console.WriteLine(manager.BinarySearch(2)?.ToString() ?? "Not found");
+
+Console.WriteLine();
+Console.WriteLine("Adding a duplicate:");
+try
+{
+    manager.Add(DeviceFactory.Create(DeviceType.Router, 1, "Copy Router", "192.168.1.99"));
+}
+catch (InvalidOperationException ex)
+{
+    logger.Log(ex.Message);
+    Console.WriteLine(ex.Message);
+}
