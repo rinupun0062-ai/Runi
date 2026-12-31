@@ -84,14 +84,13 @@ public class ConsoleMenu
 
     private void Sort()
     {
+    
         var field = ReadNumber("Sort by (1 Name, 2 Status)", 1, 2) == 1 ? SortField.Name : SortField.Status;
-        int method = ReadNumber("Method (1 Insertion sort, 2 Built-in sort)", 1, 2);
 
-        var devices = _manager.GetAll();
-        Show(method == 1
-            ? DeviceSorter.InsertionSort(devices, field)
-            : DeviceSorter.BuiltInSort(devices, field));
+        
+        Show(DeviceSorter.InsertionSort(_manager.GetAll(), field));
     }
+    
 
     private void ExportReport()
     {

@@ -36,7 +36,16 @@ public class DeviceManager
             throw new InvalidOperationException("A device with this ID or IP address already exists.");
 
         Insert(device);
-        _repository.Save(_devices);
+        try
+        {
+            _repository.Save(_devices);
+        }
+        catch
+        {
+          
+            _devices.Remove(device);
+            throw;
+        }
         _logger.Log($"Added device {device.Id} ({device.Name}).");
     }
 
