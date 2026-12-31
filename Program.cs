@@ -18,5 +18,7 @@ catch (Exception ex) when (ex is InvalidDataException or IOException or Unauthor
     Console.WriteLine(ex.Message);
 }
 
-new ConsoleMenu(manager).Run();
+var exporter = new ReportExporter(folder, logger);
+
+new ConsoleMenu(manager, exporter).Run();
 logger.Log("Application closed.");

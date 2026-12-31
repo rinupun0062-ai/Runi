@@ -8,10 +8,12 @@ namespace IoTDeviceMonitor.UI;
 public class ConsoleMenu
 {
     private readonly DeviceManager _manager;
+    private readonly ReportExporter _exporter;
 
-    public ConsoleMenu(DeviceManager manager)
+    public ConsoleMenu(DeviceManager manager, ReportExporter exporter)
     {
         _manager = manager;
+        _exporter = exporter;
     }
 
     public void Run()
@@ -25,17 +27,19 @@ public class ConsoleMenu
             Console.WriteLine("3. Update status");
             Console.WriteLine("4. Search by ID");
             Console.WriteLine("5. Sort devices");
+            Console.WriteLine("6. Export report");
             Console.WriteLine("0. Exit");
 
             try
             {
-                switch (ReadNumber("Choose", 0, 5))
+                switch (ReadNumber("Choose", 0, 6))
                 {
                     case 1: AddDevice(); break;
                     case 2: Show(_manager.GetAll()); break;
                     case 3: UpdateStatus(); break;
                     case 4: Search(); break;
                     case 5: Sort(); break;
+                    case 6: ExportReport(); break;
                     case 0: return;
                 }
             }
@@ -87,6 +91,12 @@ public class ConsoleMenu
         Show(method == 1
             ? DeviceSorter.InsertionSort(devices, field)
             : DeviceSorter.BuiltInSort(devices, field));
+    }
+
+    private void ExportReport()
+    {
+        var path = _exporter.Export(_manager.GetAll());
+        Console.WriteLine($"Report saved to {path}");
     }
 
     private static void Show(List<Device> devices)
