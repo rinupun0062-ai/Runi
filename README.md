@@ -1,17 +1,18 @@
-# IoT Device Monitor
+## Features
+- Add devices, rejecting duplicate IDs and IP addresses
+- Update device status
+- Search by ID using binary search
+- Sort by name or status using insertion sort
+- Export a health report
+- Save data as JSON and write logs to a TXT file
 
-A C# console application for managing network devices (CET2007, Scenario 2).
-
-## Purpose
-To add devices with a unique ID, name and IP address, track their status
-(Online, Offline, Maintenance), and report on system health.
-
-## How to run
-1. Install Visual Studio 2026 with .NET 10.
-2. Clone this repository.
-3. Open `Runi.slnx`.
-4. Press Ctrl+F5.
-
-## Progress
-Done: device models, file logging, device factory.
-Planned: JSON storage, search, sorting, menu, report export.
+## Design choices
+- **Inheritance:** Router, Sensor and Camera share the abstract Device class.
+- **Factory pattern:** DeviceFactory creates all devices in one place.
+- **Repository pattern:** IDeviceRepository keeps storage separate from the logic.
+- **Interfaces:** ILogger allows the logger to be replaced.
+- **Binary search:** fast, and works because the list is kept in ID order.
+- **Insertion sort:** simple and suitable for small lists. A built-in sort
+  method is also included for comparison.
+- **Error handling:** bad input shows a message, and a damaged data file is
+  backed up before the app continues.
